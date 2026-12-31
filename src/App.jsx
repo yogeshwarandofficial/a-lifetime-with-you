@@ -26,22 +26,24 @@ export default function App() {
   const [finaleGlow, setFinaleGlow] = useState(false);
   const [pendingScrollId, setPendingScrollId] = useState(null);
   const [isVoicePlaying, setIsVoicePlaying] = useState(false);
+  const [bgmMuted, setBgmMuted] = useState(false);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
   const bgmRef = useRef(null);
 
   const tryStartBgm = useCallback(async () => {
     const el = bgmRef.current;
-    if (!el || isVoicePlaying) return false;
-    el.muted = false;
+    if (!el || bgmMuted || isVoicePlaying) return false;
     el.volume = 0.45;
     try {
       await el.play();
+      setBgmPlaying(true);
       return true;
     } catch {
       return false;
     }
-  }, [isVoicePlaying]);
+  }, [bgmMuted, isVoicePlaying]);
 
-  // Attempt immediate unmuted autoplay on mount; if browser blocks it, start on first user gesture
+  // Attempt immediate autoplay on mount; if browser blocks it, start on first user gesture
   useEffect(() => {
     tryStartBgm();
 
@@ -70,14 +72,20 @@ export default function App() {
     const el = bgmRef.current;
     if (!el) return;
 
-    if (isVoicePlaying) {
+    if (isVoicePlaying || bgmMuted) {
       el.pause();
+      setBgmPlaying(false);
     } else {
-      el.muted = false;
       el.volume = 0.45;
-      el.play().catch(() => {});
+      el.play()
+        .then(() => setBgmPlaying(true))
+        .catch(() => setBgmPlaying(false));
     }
-  }, [isVoicePlaying]);
+  }, [isVoicePlaying, bgmMuted]);
+
+  const toggleBgm = useCallback(() => {
+    setBgmMuted((prev) => !prev);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1150);
@@ -144,7 +152,6 @@ export default function App() {
       <audio
         ref={bgmRef}
         src={encodeURI(META.bgmPath)}
-        autoPlay
         loop
         preload="auto"
       />
@@ -159,6 +166,10 @@ export default function App() {
           activeId={activeId}
           unlockedIndex={unlockedIndex}
           onJump={scrollToSection}
+          bgmMuted={bgmMuted}
+          bgmPlaying={bgmPlaying}
+          isVoicePlaying={isVoicePlaying}
+          onToggleBgm={toggleBgm}
         />
 
         <main className="relative z-10 w-full">
