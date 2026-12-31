@@ -4,6 +4,7 @@ import { CHAPTERS, META } from './data/content';
 import { HeartBurstProvider } from './components/HeartBurstContext';
 import AmbientBackdrop from './components/AmbientBackdrop';
 import LoadingScreen from './components/LoadingScreen';
+import WelcomeGate from './components/WelcomeGate';
 import ChapterNav from './components/ChapterNav';
 import Intro from './components/Intro';
 import LoveLetter from './components/LoveLetter';
@@ -20,6 +21,7 @@ import Footer from './components/Footer';
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [entered, setEntered] = useState(false);
   const [activeId, setActiveId] = useState('intro');
   // Chapters 0..8 are open for gentle exploration; Voice (9) & Finale (10) unlock progressively
   const [unlockedIndex, setUnlockedIndex] = useState(8);
@@ -82,6 +84,19 @@ export default function App() {
         .catch(() => setBgmPlaying(false));
     }
   }, [isVoicePlaying, bgmMuted]);
+
+  const handleWelcomeContinue = useCallback(() => {
+    setEntered(true);
+    setBgmMuted(false);
+    const el = bgmRef.current;
+    if (el) {
+      el.muted = false;
+      el.volume = 0.45;
+      el.play()
+        .then(() => setBgmPlaying(true))
+        .catch(() => setBgmPlaying(false));
+    }
+  }, []);
 
   const toggleBgm = useCallback(() => {
     setBgmMuted((prev) => !prev);
@@ -148,6 +163,9 @@ export default function App() {
   return (
     <HeartBurstProvider>
       <AnimatePresence>{loading && <LoadingScreen />}</AnimatePresence>
+      <AnimatePresence>
+        {!loading && !entered && <WelcomeGate onContinue={handleWelcomeContinue} />}
+      </AnimatePresence>
 
       <audio
         ref={bgmRef}
