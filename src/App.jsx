@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { CHAPTERS } from './data/content';
+import { CHAPTERS, META } from './data/content';
 import { HeartBurstProvider } from './components/HeartBurstContext';
 import AmbientBackdrop from './components/AmbientBackdrop';
 import LoadingScreen from './components/LoadingScreen';
@@ -25,6 +25,67 @@ export default function App() {
   const [unlockedIndex, setUnlockedIndex] = useState(8);
   const [finaleGlow, setFinaleGlow] = useState(false);
   const [pendingScrollId, setPendingScrollId] = useState(null);
+  const [isVoicePlaying, setIsVoicePlaying] = useState(false);
+  const [bgmMuted, setBgmMuted] = useState(false);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
+  const bgmRef = useRef(null);
+
+  const tryStartBgm = useCallback(async () => {
+    const el = bgmRef.current;
+    if (!el || bgmMuted || isVoicePlaying) return false;
+    el.volume = 0.45;
+    try {
+      await el.play();
+      setBgmPlaying(true);
+      return true;
+    } catch {
+      return false;
+    }
+  }, [bgmMuted, isVoicePlaying]);
+
+  // Attempt immediate autoplay on mount; if browser blocks it, start on first user gesture
+  useEffect(() => {
+    tryStartBgm();
+
+    const onFirstGesture = async () => {
+      const ok = await tryStartBgm();
+      if (ok) {
+        window.removeEventListener('pointerdown', onFirstGesture);
+        window.removeEventListener('keydown', onFirstGesture);
+        window.removeEventListener('touchstart', onFirstGesture);
+      }
+    };
+
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    window.addEventListener('keydown', onFirstGesture, { passive: true });
+    window.addEventListener('touchstart', onFirstGesture, { passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+    };
+  }, [tryStartBgm]);
+
+  // Pause BGM while voice message plays; resume BGM otherwise
+  useEffect(() => {
+    const el = bgmRef.current;
+    if (!el) return;
+
+    if (isVoicePlaying || bgmMuted) {
+      el.pause();
+      setBgmPlaying(false);
+    } else {
+      el.volume = 0.45;
+      el.play()
+        .then(() => setBgmPlaying(true))
+        .catch(() => setBgmPlaying(false));
+    }
+  }, [isVoicePlaying, bgmMuted]);
+
+  const toggleBgm = useCallback(() => {
+    setBgmMuted((prev) => !prev);
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1150);
@@ -88,6 +149,13 @@ export default function App() {
     <HeartBurstProvider>
       <AnimatePresence>{loading && <LoadingScreen />}</AnimatePresence>
 
+      <audio
+        ref={bgmRef}
+        src={encodeURI(META.bgmPath)}
+        loop
+        preload="auto"
+      />
+
       <div className="relative min-h-screen w-full overflow-x-clip">
         <AmbientBackdrop
           dim={activeId === 'finale' && !finaleGlow}
@@ -98,10 +166,19 @@ export default function App() {
           activeId={activeId}
           unlockedIndex={unlockedIndex}
           onJump={scrollToSection}
+          bgmMuted={bgmMuted}
+          bgmPlaying={bgmPlaying}
+          isVoicePlaying={isVoicePlaying}
+          onToggleBgm={toggleBgm}
         />
 
         <main className="relative z-10 w-full">
-          <Intro onEnter={() => scrollToSection('letter')} />
+          <Intro
+            onEnter={() => {
+              tryStartBgm();
+              scrollToSection('letter');
+            }}
+          />
           <LoveLetter onNext={() => scrollToSection('memories')} />
           <Memories onNext={() => scrollToSection('beauty')} />
           <HerBeauty onNext={() => scrollToSection('constellation')} />
@@ -112,7 +189,10 @@ export default function App() {
           <NewYear onUnlockVoice={() => unlockAndGo(9, 'voice')} />
 
           {voiceUnlocked && (
-            <VoiceSurprise onUnlockFinale={() => unlockAndGo(10, 'finale')} />
+            <VoiceSurprise
+              onUnlockFinale={() => unlockAndGo(10, 'finale')}
+              onVoicePlayChange={setIsVoicePlaying}
+            />
           )}
 
           {finaleUnlocked && (

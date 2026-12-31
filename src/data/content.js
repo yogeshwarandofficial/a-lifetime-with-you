@@ -6,7 +6,8 @@ export const META = {
   nickname: 'Golu Golu',
   occasion: 'New Year 2027',
   signature: 'With endless love, Your Golu Golu ❤️',
-  audioPath: '/assets/audio/golu-golu-message.mp3',
+  audioPath: '/assets/audio/golu-golu-message.mp3.m4a',
+  bgmPath: '/assets/audio/Keerthana Offers Beer to John Bgm.mp3',
   targetDateIso: '2027-01-01T00:00:00',
 };
 
@@ -312,7 +313,7 @@ export const VOICE_SURPRISE = {
   curtainCta: 'Listen With Your Heart',
   heading: 'A Little Message From Your Golu Golu ❤️',
   subnote: 'Find a quiet moment, put on earphones if you like, and press play.',
-  audioPath: '/assets/audio/golu-golu-message.mp3',
+  audioPath: '/assets/audio/golu-golu-message.mp3.m4a',
   afterTitle: 'That was my heart speaking to you.',
   afterTamil: 'உன்னுடைய Golu Golu ❤️',
   continueCta: 'Continue to the Final Chapter',

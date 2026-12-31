@@ -20,7 +20,7 @@ function formatTime(sec) {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-export default function VoiceSurprise({ onUnlockFinale }) {
+export default function VoiceSurprise({ onUnlockFinale, onVoicePlayChange }) {
   const [revealed, setRevealed] = useState(false);
   const [audioStatus, setAudioStatus] = useState('loading'); // loading | ready | missing
   const [isPlaying, setIsPlaying] = useState(false);
@@ -78,6 +78,12 @@ export default function VoiceSurprise({ onUnlockFinale }) {
     };
   }, [revealed, cacheBust, audioSrc]);
 
+  useEffect(() => {
+    return () => {
+      onVoicePlayChange?.(false);
+    };
+  }, [onVoicePlayChange]);
+
   const togglePlay = async () => {
     const el = audioRef.current;
     if (!el || audioStatus !== 'ready') return;
@@ -86,16 +92,19 @@ export default function VoiceSurprise({ onUnlockFinale }) {
       if (isPlaying) {
         el.pause();
         setIsPlaying(false);
+        onVoicePlayChange?.(false);
       } else {
         if (hasEnded) {
           el.currentTime = 0;
           setHasEnded(false);
         }
+        onVoicePlayChange?.(true);
         await el.play();
         setIsPlaying(true);
       }
     } catch {
       setIsPlaying(false);
+      onVoicePlayChange?.(false);
     }
   };
 
@@ -115,10 +124,12 @@ export default function VoiceSurprise({ onUnlockFinale }) {
     setCurrentTime(0);
     setHasEnded(false);
     try {
+      onVoicePlayChange?.(true);
       await el.play();
       setIsPlaying(true);
     } catch {
       setIsPlaying(false);
+      onVoicePlayChange?.(false);
     }
   };
 
@@ -201,10 +212,20 @@ export default function VoiceSurprise({ onUnlockFinale }) {
                 onEnded={() => {
                   setIsPlaying(false);
                   setHasEnded(true);
+                  onVoicePlayChange?.(false);
+                }}
+                onPause={() => {
+                  setIsPlaying(false);
+                  onVoicePlayChange?.(false);
+                }}
+                onPlay={() => {
+                  setIsPlaying(true);
+                  onVoicePlayChange?.(true);
                 }}
                 onError={() => {
                   setAudioStatus('missing');
                   setIsPlaying(false);
+                  onVoicePlayChange?.(false);
                 }}
               />
 
@@ -223,7 +244,7 @@ export default function VoiceSurprise({ onUnlockFinale }) {
                       path below, and this player will come alive automatically:
                     </p>
                     <code className="mt-4 rounded-xl border border-[#E8C78A]/30 bg-[#10060D]/80 px-4 py-2 text-xs text-[#E8C78A]">
-                      public/assets/audio/golu-golu-message.mp3
+                      public/assets/audio/golu-golu-message.mp3.m4a
                     </code>
                     <button
                       type="button"
