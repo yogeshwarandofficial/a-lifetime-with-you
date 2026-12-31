@@ -43,7 +43,7 @@ export default function WelcomeGate({ onContinue }) {
 
         <p className="mb-4 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.34em] text-[#E8C78A]/85">
           <Sparkles className="h-3 w-3 text-[#E8C78A]" />
-          For Monik Sri • 2027
+          For Monika Sri • 2027
           <Sparkles className="h-3 w-3 text-[#E8C78A]" />
         </p>
 

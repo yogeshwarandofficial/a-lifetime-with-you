@@ -20,7 +20,7 @@ export default function LoadingScreen() {
         Preparing a little world
       </p>
       <h1 className="font-editorial mt-3 text-3xl font-medium italic tracking-wide text-[#FFE0EA] sm:text-4xl">
-        For Monik Sri
+        For Monika Sri
       </h1>
 
       <div className="mt-8 h-[2px] w-48 overflow-hidden rounded-full bg-[#FFE0EA]/12">

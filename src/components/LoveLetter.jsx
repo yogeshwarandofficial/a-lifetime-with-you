@@ -127,7 +127,7 @@ export default function LoveLetter({ onNext }) {
                 {/* Bottom address stamp */}
                 <div className="absolute bottom-4 left-0 right-0 z-10 text-center">
                   <p className="font-handwritten text-xl text-[#E8C78A] sm:text-2xl">
-                    For Monik Sri
+                    For Monika Sri
                   </p>
                   <p className="text-[10px] uppercase tracking-[0.28em] text-[#FFE0EA]/60">
                     Tap the wax seal

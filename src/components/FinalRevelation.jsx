@@ -113,7 +113,7 @@ export default function FinalRevelation({ onGlowChange, active }) {
               Chapter Eleven • Final Revelation
             </p>
             <h2 className="font-editorial mt-4 text-3xl font-medium italic text-[#FFE0EA] sm:text-5xl">
-              Take a breath, Monik Sri.
+              Take a breath, Monika Sri.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#FFE0EA]/70">
               This is the truest thing in my heart. Let the words unfold slowly.

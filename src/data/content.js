@@ -1,7 +1,7 @@
 export const META = {
   title: 'A LIFETIME WITH YOU',
   subtitle: '365 new days, countless beautiful memories, and one dream that never changes.',
-  girlfriend: 'Monik Sri',
+  girlfriend: 'Monika Sri',
   boyfriend: 'Yogeshwaran',
   nickname: 'Golu Golu',
   occasion: 'New Year 2027',
@@ -27,19 +27,19 @@ export const CHAPTERS = [
 
 export const INTRO = {
   lines: [
-    'Hey Monik Sri...',
+    'Hey Monika Sri...',
     "Tonight, I don't want to send you just another New Year wish.",
     'I want to take you somewhere special.',
   ],
   tamil: 'என் செல்லமே...\nஉனக்காக ஒரு சின்ன உலகம் உருவாக்கியிருக்கேன்.',
   cta: 'Enter My Little World ❤️',
-  heartEasterEgg: 'Every beat of this little heart quietly whispers your name, Monik Sri.',
+  heartEasterEgg: 'Every beat of this little heart quietly whispers your name, Monika Sri.',
 };
 
 export const LOVE_LETTER = {
   heading: "Something I've Always Wanted to Tell You...",
   subhint: 'Tap the wax seal to open your letter',
-  salutation: 'My Dearest Monik Sri,',
+  salutation: 'My Dearest Monika Sri,',
   paragraphs: [
     'Before this year ends, I want to tell you something.',
     'Life is full of unexpected moments. Some make us smile, some teach us lessons, and some become memories we never want to forget.',
@@ -100,7 +100,7 @@ export const HER_BEAUTY = {
     },
   ],
   closingPoem:
-    'வெளி அழகை விட உன் மனசு இன்னும் ஆயிரம் மடங்கு அழகானது, மோனிக் ஸ்ரீ.\nசேலையில நீ சிரிச்சு நிற்கும்போது, உலகமே ஒரு நிமிஷம் நின்னு ரசிக்குற மாதிரி இருக்கு.\n\nஒவ்வொரு வருஷமும், ஒவ்வொரு நாளும்...\nஇந்தப் புன்னகையைப் பக்கத்துல இருந்து ரசிக்கணும்னு தான் என் ஆசை.',
+    'வெளி அழகை விட உன் மனசு இன்னும் ஆயிரம் மடங்கு அழகானது, மோனிகா ஸ்ரீ.\nசேலையில நீ சிரிச்சு நிற்கும்போது, உலகமே ஒரு நிமிஷம் நின்னு ரசிக்குற மாதிரி இருக்கு.\n\nஒவ்வொரு வருஷமும், ஒவ்வொரு நாளும்...\nஇந்தப் புன்னகையைப் பக்கத்துல இருந்து ரசிக்கணும்னு தான் என் ஆசை.',
   signature: 'With endless admiration, Your Golu Golu ❤️',
 };
 
@@ -181,7 +181,7 @@ export const CONSTELLATION = {
   hiddenStar: {
     x: 92,
     y: 16,
-    message: 'Secret Star Found: If I could rename the brightest star in this sky, I would name it Monik Sri. ✨',
+    message: 'Secret Star Found: If I could rename the brightest star in this sky, I would name it Monika Sri. ✨',
   },
   completeMessage: 'You found all seven stars — and yet every night sky still reminds me of you.',
 };
@@ -238,7 +238,7 @@ export const REASONS = {
     },
     {
       number: '10',
-      title: "Simply because you're Monik Sri.",
+      title: "Simply because you're Monika Sri.",
       detail: 'No single reason is ever enough — it is simply all of you.',
     },
   ],
@@ -260,7 +260,7 @@ export const SECRET_LETTERS = {
       id: 'B',
       tag: 'Envelope B',
       prompt: 'Open when you need a smile.',
-      body: 'Heyyy Monik Sri! Smile please! உன் சிரிப்புதான் எனக்கு ரொம்ப பிடிக்கும். ❤️',
+      body: 'Heyyy Monika Sri! Smile please! உன் சிரிப்புதான் எனக்கு ரொம்ப பிடிக்கும். ❤️',
       sign: 'Sending you the warmest hug — Golu Golu',
       hasTamil: true,
     },
@@ -321,7 +321,7 @@ export const VOICE_SURPRISE = {
 
 export const FINAL_REVELATION = {
   introSequence: [
-    { text: 'Monik Sri...', pause: 2400, style: 'hero' },
+    { text: 'Monika Sri...', pause: 2400, style: 'hero' },
     { text: 'Another year is about to begin.', pause: 2600 },
     {
       text: "We've shared smiles, little conversations, beautiful memories and moments that I wish I could experience again and again.",
@@ -352,7 +352,7 @@ export const FINAL_REVELATION = {
     "I DON'T JUST WANT TO WISH YOU HAPPY NEW YEAR...",
     'I WANT TO WAKE UP BESIDE YOU AND WISH YOU EVERY MORNING.',
   ],
-  climaxLine1: 'MONIK SRI...',
+  climaxLine1: 'MONIKA SRI...',
   climaxLine2: "I'M CRAVING TO MARRY YOU. ❤️",
   tamilClosing:
     'ஒரு நாள் உன்னுடன் சேர்ந்து ஒரு அழகான வாழ்க்கையை வாழணும்...\n\nஒவ்வொரு புத்தாண்டையும் உன்னுடன் கொண்டாடணும்...\n\nநம் வாழ்க்கையின் ஒவ்வொரு அழகான தருணத்தையும் ஒன்றாக அனுபவிக்கணும்...\n\nஎன் கனவுகளில் ஒன்றாக இருக்கும் அந்த நாளுக்காக நான் காத்திருக்கிறேன்.',
@@ -361,7 +361,7 @@ export const FINAL_REVELATION = {
 };
 
 export const FOOTER_SECRET = {
-  hint: 'Crafted with quiet devotion for Monik Sri • 2027',
+  hint: 'Crafted with quiet devotion for Monika Sri • 2027',
   secretTrigger: 'P.S. Tap here for one last secret',
   secretMessage:
     'No matter how many years turn on the calendar, choosing to love you will always be the easiest part of my life. — Your Golu Golu ❤️',

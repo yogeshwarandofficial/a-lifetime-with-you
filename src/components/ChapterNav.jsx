@@ -33,7 +33,7 @@ export default function ChapterNav({
         >
           <Heart className="h-3.5 w-3.5 fill-[#FF6B9D] text-[#FF6B9D]" />
           <span className="hidden sm:inline">A Lifetime With You</span>
-          <span className="sm:hidden">Monik Sri</span>
+          <span className="sm:hidden">Monika Sri</span>
         </button>
 
         <div className="pointer-events-auto flex items-center gap-2">

@@ -81,7 +81,7 @@ export default function HerBeauty({ onNext }) {
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.15rem] bg-[#1e0814]">
                   <img
                     src={HER_BEAUTY.imageSrc}
-                    alt="Monik Sri in a rose-pink silk saree"
+                    alt="Monika Sri in a rose-pink silk saree"
                     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
 
@@ -94,7 +94,7 @@ export default function HerBeauty({ onNext }) {
                   {/* Caption overlay on portrait */}
                   <div className="pointer-events-none absolute bottom-4 left-4 right-14">
                     <p className="font-handwritten text-2xl text-[#FFE0EA] drop-shadow">
-                      Monik Sri
+                      Monika Sri
                     </p>
                     <p className="font-tamil text-[11px] text-[#E8C78A]/95">
                       இளஞ்சிவப்பு அழகி
@@ -233,7 +233,7 @@ export default function HerBeauty({ onNext }) {
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0a0308]/92 p-4 backdrop-blur-md sm:p-8"
             role="dialog"
             aria-modal="true"
-            aria-label="Monik Sri Portrait"
+            aria-label="Monika Sri Portrait"
           >
             <button
               type="button"
@@ -253,11 +253,11 @@ export default function HerBeauty({ onNext }) {
             >
               <img
                 src={HER_BEAUTY.imageSrc}
-                alt="Monik Sri in a rose-pink silk saree"
+                alt="Monika Sri in a rose-pink silk saree"
                 className="max-h-[78vh] w-auto rounded-2xl border border-[#E8C78A]/35 object-contain shadow-[0_30px_90px_rgba(0,0,0,0.8)]"
               />
               <p className="font-tamil mt-4 text-center text-sm text-[#E8C78A] sm:text-base">
-                {HER_BEAUTY.heading} — Monik Sri ❤️
+                {HER_BEAUTY.heading} — Monika Sri ❤️
               </p>
             </motion.div>
           </motion.div>
