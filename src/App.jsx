@@ -33,6 +33,7 @@ export default function App() {
   const tryStartBgm = useCallback(async () => {
     const el = bgmRef.current;
     if (!el || bgmMuted || isVoicePlaying) return false;
+    el.muted = false;
     el.volume = 0.45;
     try {
       await el.play();
@@ -51,17 +52,20 @@ export default function App() {
       const ok = await tryStartBgm();
       if (ok) {
         window.removeEventListener('pointerdown', onFirstGesture);
+        window.removeEventListener('click', onFirstGesture);
         window.removeEventListener('keydown', onFirstGesture);
         window.removeEventListener('touchstart', onFirstGesture);
       }
     };
 
     window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+    window.addEventListener('click', onFirstGesture, { passive: true });
     window.addEventListener('keydown', onFirstGesture, { passive: true });
     window.addEventListener('touchstart', onFirstGesture, { passive: true });
 
     return () => {
       window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('click', onFirstGesture);
       window.removeEventListener('keydown', onFirstGesture);
       window.removeEventListener('touchstart', onFirstGesture);
     };
@@ -76,6 +80,7 @@ export default function App() {
       el.pause();
       setBgmPlaying(false);
     } else {
+      el.muted = false;
       el.volume = 0.45;
       el.play()
         .then(() => setBgmPlaying(true))
@@ -152,8 +157,13 @@ export default function App() {
       <audio
         ref={bgmRef}
         src={encodeURI(META.bgmPath)}
+        autoPlay
         loop
         preload="auto"
+        playsInline
+        onCanPlay={() => tryStartBgm()}
+        onPlay={() => setBgmPlaying(true)}
+        onPause={() => setBgmPlaying(false)}
       />
 
       <div className="relative min-h-screen w-full overflow-x-clip">

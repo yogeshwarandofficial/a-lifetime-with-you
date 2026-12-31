@@ -50,10 +50,10 @@ export default function ChapterNav({
             }
             className="glass-panel flex h-8 w-8 items-center justify-center rounded-full text-[#E8C78A]/90 transition hover:border-[#FF6B9D]/60 hover:text-[#FFE0EA]"
           >
-            {bgmMuted || !bgmPlaying ? (
+            {bgmMuted ? (
               <VolumeX className="h-3.5 w-3.5" />
             ) : (
-              <Volume2 className="h-3.5 w-3.5 animate-pulse" />
+              <Volume2 className={`h-3.5 w-3.5 ${bgmPlaying ? 'animate-pulse' : ''}`} />
             )}
           </button>
 
