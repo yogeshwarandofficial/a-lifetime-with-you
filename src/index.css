@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #10060D;
+  --color-burgundy: #2A0715;
+  --color-wine: #5C102D;
+  --color-rose-pink: #FF6B9D;
+  --color-blush: #FFE0EA;
+  --color-gold: #E8C78A;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif Tamil", Georgia, serif;
+  --font-script: "Dancing Script", "Caveat", "Noto Serif Tamil", cursive;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Serif Tamil", "Noto Sans Tamil", serif;
+  --font-tamil-sans: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #10060D;
+    color: #FFE0EA;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #2A0715 0%, #10060D 58%, #0b0308 100%);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #E8C78A;
+    outline-offset: 3px;
+  }
+}
+
+/* Typography helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-handwritten {
+  font-family: var(--font-script);
+}
+
+.font-tamil {
+  font-family: var(--font-tamil);
+  line-height: 1.85;
+}
+
+.font-tamil-sans {
+  font-family: var(--font-tamil-sans);
+  line-height: 1.8;
+}
+
+/* Subtle luxury grain texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: screen;
+}
+
+/* Glassmorphism surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(42, 7, 21, 0.62), rgba(16, 6, 13, 0.72));
+  border: 1px solid rgba(232, 199, 138, 0.18);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 224, 234, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-rose {
+  background: linear-gradient(145deg, rgba(92, 16, 45, 0.42), rgba(25, 7, 17, 0.68));
+  border: 1px solid rgba(255, 107, 157, 0.24);
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.38),
+    0 0 40px rgba(255, 107, 157, 0.08),
+    inset 0 1px 0 rgba(255, 224, 234, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Gold shimmer text */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f5e2ba 0%, #E8C78A 38%, #ffe7c4 65%, #d6a965 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-rose-gradient {
+  background: linear-gradient(125deg, #FFE0EA 0%, #FF6B9D 48%, #E8C78A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glowing button */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(92, 16, 45, 0.92), rgba(255, 107, 157, 0.42));
+  border: 1px solid rgba(232, 199, 138, 0.55);
+  box-shadow:
+    0 0 28px rgba(255, 107, 157, 0.28),
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 224, 234, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 224, 234, 0.28) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 224, 234, 0.85);
+  box-shadow:
+    0 0 42px rgba(255, 107, 157, 0.48),
+    0 0 18px rgba(232, 199, 138, 0.25),
+    0 16px 38px rgba(0, 0, 0, 0.5);
+}
+
+.btn-glow:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-glow:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 3D perspective utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Polaroid card shadow */
+.polaroid-frame {
+  background: linear-gradient(180deg, #fff8fa 0%, #f7eaf0 100%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(255, 107, 157, 0.14);
+}
+
+/* Paper letter texture */
+.letter-paper {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(232, 199, 138, 0.12), transparent 55%),
+    linear-gradient(180deg, #fff6f1 0%, #f8e8e2 100%);
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(92, 16, 45, 0.12);
+}
+
+/* Custom audio seek bar */
+input[type="range"].romantic-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 224, 234, 0.16);
+  outline: none;
+}
+
+input[type="range"].romantic-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE0EA, #FF6B9D);
+  border: 2px solid #E8C78A;
+  box-shadow: 0 0 14px rgba(255, 107, 157, 0.7);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+input[type="range"].romantic-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].romantic-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE0EA, #FF6B9D);
+  border: 2px solid #E8C78A;
+  box-shadow: 0 0 14px rgba(255, 107, 157, 0.7);
+  cursor: pointer;
+}
+
+/* Keyframes */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 80px), 112vh, 0) rotate(var(--petal-rot, 360deg)) rotateX(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: var(--star-min, 0.2);
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: var(--star-max, 0.95);
+    transform: scale(1.22);
+  }
+}
+
+@keyframes driftParticle {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--dx, 35px), -95px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(255, 107, 157, 0.45));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 34px rgba(255, 107, 157, 0.78));
+  }
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-petal {
+  animation: floatPetal var(--petal-dur, 18s) linear var(--petal-delay, 0s) infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle var(--star-dur, 4s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+.animate-drift {
+  animation: driftParticle var(--part-dur, 10s) ease-in-out var(--part-delay, 0s) infinite;
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 3.2s ease-in-out infinite;
+}
+
+.animate-wave-bar {
+  animation: waveBar var(--bar-dur, 0.9s) ease-in-out var(--bar-delay, 0s) infinite;
+  transform-origin: bottom center;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #10060D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5C102D, #FF6B9D);
+  border-radius: 999px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-petal,
+  .animate-twinkle,
+  .animate-drift,
+  .animate-heart-pulse,
+  .animate-wave-bar {
+    animation: none !important;
+  }
+}
