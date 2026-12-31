@@ -31,6 +31,7 @@ export default function App() {
   const tryStartBgm = useCallback(async () => {
     const el = bgmRef.current;
     if (!el || isVoicePlaying) return false;
+    el.muted = false;
     el.volume = 0.45;
     try {
       await el.play();
@@ -40,7 +41,7 @@ export default function App() {
     }
   }, [isVoicePlaying]);
 
-  // Attempt immediate autoplay on mount; if browser blocks it, start on first user gesture
+  // Attempt immediate unmuted autoplay on mount; if browser blocks it, start on first user gesture
   useEffect(() => {
     tryStartBgm();
 
@@ -72,6 +73,7 @@ export default function App() {
     if (isVoicePlaying) {
       el.pause();
     } else {
+      el.muted = false;
       el.volume = 0.45;
       el.play().catch(() => {});
     }
@@ -142,6 +144,7 @@ export default function App() {
       <audio
         ref={bgmRef}
         src={encodeURI(META.bgmPath)}
+        autoPlay
         loop
         preload="auto"
       />
