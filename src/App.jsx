@@ -26,22 +26,19 @@ export default function App() {
   const [finaleGlow, setFinaleGlow] = useState(false);
   const [pendingScrollId, setPendingScrollId] = useState(null);
   const [isVoicePlaying, setIsVoicePlaying] = useState(false);
-  const [bgmMuted, setBgmMuted] = useState(false);
-  const [bgmPlaying, setBgmPlaying] = useState(false);
   const bgmRef = useRef(null);
 
   const tryStartBgm = useCallback(async () => {
     const el = bgmRef.current;
-    if (!el || bgmMuted || isVoicePlaying) return false;
+    if (!el || isVoicePlaying) return false;
     el.volume = 0.45;
     try {
       await el.play();
-      setBgmPlaying(true);
       return true;
     } catch {
       return false;
     }
-  }, [bgmMuted, isVoicePlaying]);
+  }, [isVoicePlaying]);
 
   // Attempt immediate autoplay on mount; if browser blocks it, start on first user gesture
   useEffect(() => {
@@ -72,20 +69,13 @@ export default function App() {
     const el = bgmRef.current;
     if (!el) return;
 
-    if (isVoicePlaying || bgmMuted) {
+    if (isVoicePlaying) {
       el.pause();
-      setBgmPlaying(false);
     } else {
       el.volume = 0.45;
-      el.play()
-        .then(() => setBgmPlaying(true))
-        .catch(() => setBgmPlaying(false));
+      el.play().catch(() => {});
     }
-  }, [isVoicePlaying, bgmMuted]);
-
-  const toggleBgm = useCallback(() => {
-    setBgmMuted((prev) => !prev);
-  }, []);
+  }, [isVoicePlaying]);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1150);
@@ -166,10 +156,6 @@ export default function App() {
           activeId={activeId}
           unlockedIndex={unlockedIndex}
           onJump={scrollToSection}
-          bgmMuted={bgmMuted}
-          bgmPlaying={bgmPlaying}
-          isVoicePlaying={isVoicePlaying}
-          onToggleBgm={toggleBgm}
         />
 
         <main className="relative z-10 w-full">

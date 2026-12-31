@@ -1,16 +1,8 @@
-import { Heart, Volume2, VolumeX } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { CHAPTERS } from '../data/content';
 import { useHeartBurst } from './HeartBurstContext';
 
-export default function ChapterNav({
-  activeId,
-  unlockedIndex,
-  onJump,
-  bgmMuted,
-  bgmPlaying,
-  isVoicePlaying,
-  onToggleBgm,
-}) {
+export default function ChapterNav({ activeId, unlockedIndex, onJump }) {
   const { triggerEasterEgg } = useHeartBurst();
 
   // Only show chapters up to unlockedIndex (keeps Voice Surprise & Final Revelation hidden until reached)
@@ -36,31 +28,9 @@ export default function ChapterNav({
           <span className="sm:hidden">Monik Sri</span>
         </button>
 
-        <div className="pointer-events-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleBgm}
-            aria-label={bgmMuted ? 'Unmute background music' : 'Mute background music'}
-            title={
-              isVoicePlaying
-                ? 'Background music paused for voice message'
-                : bgmMuted
-                  ? 'Play background music'
-                  : 'Mute background music'
-            }
-            className="glass-panel flex h-8 w-8 items-center justify-center rounded-full text-[#E8C78A]/90 transition hover:border-[#FF6B9D]/60 hover:text-[#FFE0EA]"
-          >
-            {bgmMuted || !bgmPlaying ? (
-              <VolumeX className="h-3.5 w-3.5" />
-            ) : (
-              <Volume2 className="h-3.5 w-3.5 animate-pulse" />
-            )}
-          </button>
-
-          <div className="glass-panel rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[0.2em] text-[#FFE0EA]/80">
-            {CHAPTERS.find((c) => c.id === activeId)?.number ?? '01'} /{' '}
-            {String(visibleChapters.length).padStart(2, '0')}
-          </div>
+        <div className="glass-panel rounded-full px-3 py-1.5 text-[11px] font-medium tracking-[0.2em] text-[#FFE0EA]/80">
+          {CHAPTERS.find((c) => c.id === activeId)?.number ?? '01'} /{' '}
+          {String(visibleChapters.length).padStart(2, '0')}
         </div>
       </header>
 
